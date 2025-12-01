@@ -14,12 +14,17 @@ from avulto import DME, DMI, DMM, Dir, Path as p, TypeDecl
 
 app = Flask(__name__)
 
-Entry = NamedTuple(
-    "Entry", [("path", str), ("display_name", str), ("description", str)]
-)
-ImageFile = NamedTuple(
-    "ImageFile", [("path", str), ("dmi", DMI), ("image", Image.Image)]
-)
+@dataclass(frozen=True)
+class Entry:
+    path: str
+    display_name: str
+    description: str
+
+@dataclass(frozen=True)
+class ImageFile:
+    path: str
+    dmi: DMI
+    image: Image.Image
 
 ROOT_PATH = Path("D:/ExternalRepos/third_party/Paradise/")
 PARADISE = DME.from_file(ROOT_PATH / "paradise.dme")
